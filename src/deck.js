@@ -41,6 +41,7 @@ export const SAMPLE = {
 
 export const LIMITS = { title: 50, label: 20, subtitle: 100, heading: 24, detail: 100 };
 export const COUNTS = [4, 6, 8];
+export const TEXT_MODEL = "qwen3.8-flash";
 
 export function generationRequest({ brief, audience, count, language }) {
   const system = [
@@ -57,6 +58,7 @@ export function generationRequest({ brief, audience, count, language }) {
       { role: "system", content: { type: "text", text: system } },
       { role: "user", content: { type: "text", text: JSON.stringify({ brief, audience }) } },
     ],
+    modelPreferences: { hints: [{ name: TEXT_MODEL }] },
     maxTokens: 400 + count * 310,
   };
 }

@@ -6,6 +6,8 @@
 - Slug `slidebrief-ppt`
 - 开发者命名空间 `@clind/slidebrief-ppt`
 
+![SlideBrief 四页提案示例](assets/preview.png)
+
 ## 体验
 
 1. 在 Anna 打开 App。工作区自带一套四页示例，可以直接预览、换主题、编辑和下载。
@@ -14,7 +16,7 @@
 
 ## 实现
 
-Vite 构建静态 UI，Anna App Runtime 通过 iframe Host API 调用 `llm.complete`。每次点击生成只发起一次请求，输出上限随页数调整。界面显示 Anna 返回的实际 CU。模型返回完整 JSON 后，客户端检查页数、字段、文字长度和每页的要点数。失败时保留当前演示，由用户决定是否重试。
+Vite 构建静态 UI，Anna App Runtime 通过 iframe Host API 调用 `llm.complete`。每次点击生成只发起一次请求，优先选用 staging 目录中的 Qwen 3.8 Flash，输出上限随页数调整。界面显示 Anna 返回的实际 CU。模型返回完整 JSON 后，客户端检查页数、字段、文字长度和每页的要点数。失败时保留当前演示，由用户决定是否重试。
 
 预览和 PptxGenJS 共用版式与色板。导出的 PPTX 使用原生文本框和形状。编辑、切换主题、生成示例文件都在浏览器内完成。保存按钮用 Anna Storage 保存一份当前稿件。
 
@@ -32,6 +34,8 @@ npm run validate
 
 直接访问 Vite 地址可以体验样稿和 PPTX 导出。AI 生成与 Anna 草稿保存需要 Anna App 窗口。开启本地开发服务器后，可用 `npx playwright install chromium` 安装浏览器，再执行 `npm run test:browser`。也可以用环境变量 `SLIDEBRIEF_BROWSER=chrome` 运行已安装的 Chrome。
 
+2026-12-08 通过 Anna 官方开发窗口连接 staging，使用真实模型生成四页简体中文提案，消耗约 0.207 CU。浏览器测试覆盖翻页、编辑、换主题、保存后重新加载，以及下载后检查 PPTX 页数和文本。
+
 ## 更新平台版本
 
 启用 staging 开发者权限后，依次构建、上传工作草稿、在开发者控制台安装并测试、存档版本、提交审核。审核通过后，按控制台状态发布已批准的版本。[Anna 发布文档](https://staging.anna.partners/developers/apps/app-publish)
@@ -41,6 +45,6 @@ npx anna-app login --host https://staging.anna.partners
 npm run build
 npm run validate
 npx anna-app apps push --account https://staging.anna.partners
-npx anna-app apps cut 1.0.0 --account https://staging.anna.partners
+npx anna-app apps cut 1.0.1 --account https://staging.anna.partners
 npx anna-app apps submit-review slidebrief-ppt --account https://staging.anna.partners
 ```

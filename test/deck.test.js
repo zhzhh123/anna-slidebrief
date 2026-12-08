@@ -10,6 +10,7 @@ test("completion is budgeted by page count and keeps user material out of the sy
   assert.equal(four.messages[0].role, "system");
   assert.ok(!four.messages[0].content.text.includes(EXAMPLE_BRIEF));
   assert.equal(JSON.parse(four.messages[1].content.text).brief, EXAMPLE_BRIEF);
+  assert.equal(four.modelPreferences.hints[0].name, "qwen3.8-flash");
   assert.ok(four.maxTokens < eight.maxTokens);
 });
 

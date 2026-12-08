@@ -13,6 +13,7 @@ const editor = byId("editor");
 const filmstrip = byId("filmstrip");
 const connection = byId("connection");
 const storageKey = "slidebrief.draft.v1";
+const cuFormat = new Intl.NumberFormat("zh-CN", { maximumFractionDigits: 3 });
 
 let anna;
 let deck = SAMPLE;
@@ -40,7 +41,7 @@ function connectionState() {
     return;
   }
   connection.textContent = Number.isFinite(usage)
-    ? `上次生成使用 ${usage} CU`
+    ? `上次生成使用 ${cuFormat.format(usage)} CU`
     : "每次生成调用一次 Anna AI。";
 }
 
@@ -209,11 +210,14 @@ editor.addEventListener("submit", (event) => {
 });
 
 function generationError(error) {
-  if (["quota_exceeded", "QUOTA_EXCEEDED", 429, "429", "insufficient_quota", "INSUFFICIENT_QUOTA"].includes(error?.code)) {
+  const reason = `${error?.code ?? ""} ${error?.message ?? ""}`;
+  if (/quota_exceeded|insufficient_quota|\b429\b/i.test(reason)) {
     return "Anna 额度不足。请检查账户余额，或选择更少的页数。";
   }
-  if (error?.name === "HostRpcError") return "Anna 暂时未能完成生成。请稍后重试。";
-  return error instanceof Error ? error.message : "生成失败。请稍后重试。";
+  if (/APP_PROVIDER_ERROR|APP_MODEL_NOT_FOUND|model.*not.*available/i.test(reason)) {
+    return "Anna 的文本模型暂时不可用。请稍后重试。";
+  }
+  return "Anna 暂时未能完成生成。请稍后重试。";
 }
 
 async function generate() {
@@ -231,7 +235,10 @@ async function generate() {
   const count = Number(byId("count").value);
   const language = byId("language").value;
   try {
-    const reply = await anna.llm.complete(generationRequest({ brief, audience: audienceInput.value.trim(), count, language }));
+    const request = generationRequest({ brief, audience: audienceInput.value.trim(), count, language });
+    const reply = await anna.llm.complete(request).catch((error) => {
+      throw new Error(generationError(error));
+    });
     usage = reply?._meta?.quotaConsumed;
     const nextDeck = readCompletion(reply, count, language);
     deck = nextDeck;
@@ -242,7 +249,7 @@ async function generate() {
     render();
     status("已生成。现在可以编辑任意一页或下载 PPTX。");
   } catch (error) {
-    status(generationError(error), true);
+    status(error instanceof Error ? error.message : "生成失败。请稍后重试。", true);
   } finally {
     generating = false;
     connectionState();
