@@ -1,0 +1,19 @@
+{
+  "schema": 4,
+  "required_executas": [],
+  "system_prompt_addendum": "When invoked for creating a presentation, open the SlideBrief main view with open_app_view using this app's numeric app_id. If the user has supplied a presentation topic or supporting notes, pass them as a short text string in payload.brief. Do not generate a deck in chat when the app view is requested. The user reviews the brief and clicks Generate inside the app.",
+  "ui": {
+    "bundle": { "format": "static-spa", "entry": "index.html" },
+    "views": [
+      {
+        "name": "main",
+        "title": "SlideBrief · 汇报工坊",
+        "default": true,
+        "resizable": true,
+        "single_instance": true,
+        "min_size": { "w": 360, "h": 420 },
+        "default_size": { "w": 1160, "h": 760 }
+      }
+    ]
+  }
+}

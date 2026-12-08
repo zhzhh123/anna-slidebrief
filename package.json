@@ -1,0 +1,23 @@
+{
+  "name": "anna-slidebrief",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "validate": "anna-app validate --strict",
+    "test": "node --test",
+    "test:browser": "node scripts/browser-smoke.mjs"
+  },
+  "dependencies": {
+    "pptxgenjs": "4.0.1"
+  },
+  "devDependencies": {
+    "@anna-ai/cli": "0.1.73",
+    "jszip": "3.10.1",
+    "vite": "7.3.1",
+    "playwright": "1.58.2"
+  }
+}
