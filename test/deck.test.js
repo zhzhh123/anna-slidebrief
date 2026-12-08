@@ -17,11 +17,20 @@ test("completion is budgeted by page count and keeps user material out of the sy
 test("fenced JSON is accepted and incomplete or truncated decks are rejected", () => {
   const reply = { content: { text: ["```JSON", JSON.stringify(SAMPLE), "```"].join("\n") } };
   assert.deepEqual(readCompletion(reply, 4, "zh"), SAMPLE);
+  assert.deepEqual(readCompletion({ content: { text: "Here is the JSON:\n" + reply.content.text } }, 4, "zh"), SAMPLE);
   assert.throws(() => readCompletion(reply, 6, "zh"), /页数有误/);
   assert.throws(() => readCompletion({ ...reply, stopReason: "maxTokens" }, 4, "zh"), /长度上限/);
   const malformed = structuredClone(SAMPLE);
   malformed.slides[2].points.pop();
   assert.throws(() => readCompletion({ content: { text: JSON.stringify(malformed) } }, 4, "zh"), /三个要点/);
+});
+
+test("older saved drafts and unknown layout hints use the default layout", () => {
+  const input = structuredClone(SAMPLE);
+  input.slides[1].layout = "unrecognized";
+  const deck = readCompletion({ content: { text: JSON.stringify(input) } }, 4, "zh");
+  assert.equal(deck.slides[1].layout, undefined);
+  assert.equal(deck.slides[2].layout, "sequence");
 });
 
 test("PowerPoint export produces wide slides with editable text and geometry", async () => {

@@ -64,6 +64,30 @@ export function composeSlide(deck, index, themeName) {
     text("SlideBrief", 58, 480, 240, 26, 16, accent, true),
     text(pageMark, 813, 480, 89, 26, 16, accent, true),
   ];
+  if (slide.layout === "cards" || slide.layout === "sequence") {
+    const sequence = slide.layout === "sequence";
+    const cardColor = closing ? t.panel : t.paper;
+    const cardInk = closing ? t.dark : t.ink;
+    if (sequence) shapes.push(rect(77, 208, 576, 2, accent));
+    slide.points.forEach((point, i) => {
+      const x = 58 + 288 * i;
+      if (sequence) {
+        shapes.push(rect(x, 190, 39, 39, closing ? t.accent : t.dark, "ellipse"));
+        texts.push(text(page(i + 1), x + 10, 201, 21, 22, 16, closing ? t.dark : t.light, true));
+      }
+      const y = sequence ? 242 : 194;
+      shapes.push(rect(x, y, 268, 438 - y, sequence ? cardColor : t.panel));
+      if (sequence) shapes.push(rect(x, y, 268, 3, closing ? t.accent : t.line));
+      const titleY = sequence ? 251 : 220;
+      const detailY = sequence ? 313 : 280;
+      texts.push(
+        text(point.heading, x + 17, titleY, 234, 61, textWidth(point.heading) > 18 ? 18 : 24, cardInk, true),
+        text(point.detail, x + 17, detailY, 234, 438 - detailY,
+          textWidth(point.detail) > 72 ? (sequence ? 13 : 15) : sequence ? 16 : 19, cardInk),
+      );
+    });
+    return { background: closing ? t.dark : t.paper, shapes, texts };
+  }
   slide.points.forEach((point, i) => {
     const y = 188 + 86 * i;
     shapes.push(rect(58, y, 46, 42, closing ? t.accent : t.panel));

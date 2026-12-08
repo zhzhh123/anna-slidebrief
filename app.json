@@ -3,6 +3,10 @@
   "slug": "slidebrief-ppt",
   "category": "productivity",
   "tagline": "把散乱要点变成讲得清楚、改得动的 PowerPoint。",
-  "description": "为项目汇报、方案沟通和课堂分享制作可编辑的 PPT。填写主题、听众和要点，Anna AI 一次生成 4、6 或 8 页讲稿式初稿。逐页编辑标题和内容，在三套主题之间切换，然后下载 16:9 的 .pptx 文件。也可以先打开内置示例，免费体验编辑、换色和导出。",
-  "homepage_url": "https://github.com/zhzhh123/anna-slidebrief"
+  "description": "为项目汇报、方案沟通和课堂分享制作可编辑的 PPT。填写主题、听众和要点，Anna AI 一次生成 4、6 或 8 页初稿，按内容推荐要点列表、并列卡片或步骤流程。逐页修改文字、版式和配色，然后下载可编辑的 16:9 PPTX。内置示例支持直接预览、编辑和导出。",
+  "homepage_url": "https://github.com/zhzhh123/anna-slidebrief",
+  "screenshots": [
+    "https://raw.githubusercontent.com/zhzhh123/anna-slidebrief/main/assets/preview.png",
+    "https://raw.githubusercontent.com/zhzhh123/anna-slidebrief/main/assets/layout-preview.png"
+  ]
 }

@@ -1,4 +1,4 @@
-import { COUNTS, EXAMPLE_AUDIENCE, EXAMPLE_BRIEF, LIMITS, SAMPLE, generationRequest, normalizeDeck, normalizeSlide, readCompletion } from "./deck.js";
+import { BODY_LAYOUTS, COUNTS, EXAMPLE_AUDIENCE, EXAMPLE_BRIEF, LIMITS, SAMPLE, generationRequest, normalizeDeck, normalizeSlide, readCompletion } from "./deck.js";
 import { composeSlide, HEIGHT, THEMES, WIDTH } from "./design.js";
 import "./styles.css";
 
@@ -144,7 +144,10 @@ function moveTo(next) {
   index = next;
   status("");
   render();
-  filmstrip.children[index]?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  const thumbnail = filmstrip.children[index].getBoundingClientRect();
+  const strip = filmstrip.getBoundingClientRect();
+  if (thumbnail.left < strip.left) filmstrip.scrollLeft += thumbnail.left - strip.left;
+  if (thumbnail.right > strip.right) filmstrip.scrollLeft += thumbnail.right - strip.right;
 }
 
 function showEditor() {
@@ -172,6 +175,14 @@ function showEditor() {
   if (index === 0) {
     editField("subtitle", "副标题", slide.subtitle, LIMITS.subtitle, true);
   } else {
+    const layoutLabel = addElement(fields, "label", "edit-field layout-field", "版式");
+    const layout = addElement(layoutLabel, "select", "");
+    layout.name = "layout";
+    for (const [value, label] of Object.entries(BODY_LAYOUTS)) {
+      const option = addElement(layout, "option", "", label);
+      option.value = value;
+    }
+    layout.value = slide.layout ?? "rows";
     slide.points.forEach((point, i) => {
       editField(`heading${i}`, `要点 ${i + 1}`, point.heading, LIMITS.heading);
       editField(`detail${i}`, `要点 ${i + 1} 说明`, point.detail, LIMITS.detail, true);
@@ -190,6 +201,7 @@ editor.addEventListener("submit", (event) => {
   if (index === 0) {
     slide.subtitle = data.get("subtitle");
   } else {
+    slide.layout = data.get("layout");
     slide.points = Array.from({ length: 3 }, (_, i) => ({
       heading: data.get(`heading${i}`),
       detail: data.get(`detail${i}`),

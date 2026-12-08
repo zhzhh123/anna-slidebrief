@@ -12,7 +12,9 @@
 
 1. 在 Anna 打开 App。工作区自带一套四页示例，可以直接预览、换主题、编辑和下载。
 2. 填写素材和听众，选择简体中文或英文。点击「生成幻灯片」后，Anna 将素材整理成封面、内容页和行动页。
-3. 选择缩略图，点击「编辑本页」修改文字。点击「保存草稿」将当前版本存入 Anna，或点击「下载 PPTX」。
+3. 选择缩略图，点击「编辑本页」修改文字或更换版式。要点列表适合发现和证据，并列卡片适合选项，步骤流程适合有先后关系的行动。点击「保存草稿」将当前版本存入 Anna，或点击「下载 PPTX」。
+
+![四页示例中的步骤流程版式](assets/layout-preview.png)
 
 ## 实现
 
@@ -34,7 +36,7 @@ npm run validate
 
 直接访问 Vite 地址可以体验样稿和 PPTX 导出。AI 生成与 Anna 草稿保存需要 Anna App 窗口。开启本地开发服务器后，可用 `npx playwright install chromium` 安装浏览器，再执行 `npm run test:browser`。也可以用环境变量 `SLIDEBRIEF_BROWSER=chrome` 运行已安装的 Chrome。
 
-2026-12-08 通过 Anna 官方开发窗口连接 staging，使用真实模型生成四页简体中文提案，消耗约 0.207 CU。浏览器测试覆盖翻页、编辑、换主题、保存后重新加载，以及下载后检查 PPTX 页数和文本。
+通过 Anna 官方开发窗口连接 staging，使用真实模型生成四页简体中文提案（约 0.207 CU）和八页英文提案（成功请求约 0.289 CU）。英文稿包含要点列表、并列卡片和步骤流程。浏览器测试覆盖翻页、修改文字和版式、换主题、保存后重新加载，以及下载后检查 PPTX 页数和文本。
 
 ## 更新平台版本
 
@@ -45,6 +47,6 @@ npx anna-app login --host https://staging.anna.partners
 npm run build
 npm run validate
 npx anna-app apps push --account https://staging.anna.partners
-npx anna-app apps cut 1.0.1 --account https://staging.anna.partners
+npx anna-app apps cut 1.1.0 --account https://staging.anna.partners
 npx anna-app apps submit-review slidebrief-ppt --account https://staging.anna.partners
 ```
